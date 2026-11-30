@@ -2,6 +2,7 @@ package com.sztorm.notecalendar.feature.settings.notes
 
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -21,6 +22,7 @@ import com.sztorm.notecalendar.feature.settings.theme.cardColors
 import com.sztorm.notecalendar.feature.settings.theme.colorPickerColors
 import com.sztorm.notecalendar.feature.settings.theme.exportNoteBackupPreferenceColors
 import com.sztorm.notecalendar.feature.settings.theme.importNoteBackupPreferenceColors
+import com.sztorm.notecalendar.feature.settings.theme.markdownColors
 import com.sztorm.notecalendar.feature.settings.theme.radioButtonColors
 import com.sztorm.notecalendar.feature.settings.theme.sliderColors
 import com.sztorm.notecalendar.feature.settings.theme.textButtonColors
@@ -37,6 +39,7 @@ import com.sztorm.notecalendar.ui.components.preferences.ListPreference
 import com.sztorm.notecalendar.ui.components.preferences.ListPreferenceOption
 import com.sztorm.notecalendar.ui.components.preferences.SizeSliderPreference
 import com.sztorm.notecalendar.ui.components.preferences.SubpreferenceScreen
+import com.sztorm.notecalendar.ui.theme.scaledMarkdownTypography
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.max
@@ -170,20 +173,28 @@ fun NotesSettingsScreen(
             NotePreview(
                 previewText = stringResource(R.string.Settings_Notes_Preview),
                 noteText = """
-                - Aa Bb Cc **123**
-                - Αα Ββ Γγ _123_
-                - Аа Бб Вв _**123**_ 
-                - あ か さ ~~123~~
-                - 中 文 ``123``
+                Aa Bb Cc **123**  
+                Αα Ββ Γγ _123_  
+                Аа Бб Вв _**123**_  
+                あ か さ ~~123~~  
+                中 文 `123`  
                 """.trimIndent(),
                 noteDisplayMode = appViewModel.state.noteDisplayMode,
                 noteFontSize = appViewModel.state.noteFontSize,
                 noteLineSpacing = appViewModel.state.noteLineSpacing,
+                markdownTypography = scaledMarkdownTypography(
+                    fontScale = appViewModel.state.noteFontSize.value.value /
+                        MaterialTheme.typography.bodyLarge.fontSize.value,
+                    lineHeightScale = (appViewModel.state.noteFontSize.value *
+                        appViewModel.state.noteLineSpacing.fontScaleFactor).value /
+                        MaterialTheme.typography.bodyLarge.lineHeight.value
+                ),
                 previewTextColor = themeColors.summaryColor,
                 noteTextColor = themeColors.noteTextColor,
                 noteColor = themeColors.noteColor,
                 noteColorVariant = themeColors.noteColorVariant,
                 backgroundColor = themeColors.backgroundColorVariant,
+                markdownColors = themeColors.markdownColors(text = themeColors.noteTextColor)
             )
             ListPreference(
                 title = "Display mode", // stringResource(R.string.Settings_Notes_DisplayMode) // TODO

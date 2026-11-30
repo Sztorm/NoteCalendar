@@ -14,13 +14,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.mikepenz.markdown.compose.Markdown
+import com.mikepenz.markdown.model.MarkdownColors
+import com.mikepenz.markdown.model.MarkdownTypography
+import com.mikepenz.markdown.model.rememberMarkdownState
 import com.sztorm.notecalendar.core.common.Corner
-import com.sztorm.notecalendar.core.common.normalizeLightness
 import com.sztorm.notecalendar.ui.components.DayNote
-import dev.jeziellago.compose.markdowntext.MarkdownText
 
 @Composable
 fun NotePreview(
@@ -29,11 +30,13 @@ fun NotePreview(
     noteDisplayMode: NoteDisplayMode,
     noteFontSize: NoteFontSize,
     noteLineSpacing: NoteLineSpacing,
+    markdownTypography: MarkdownTypography,
     previewTextColor: Color,
     noteTextColor: Color,
     noteColor: Color,
     noteColorVariant: Color,
     backgroundColor: Color,
+    markdownColors: MarkdownColors
 ) {
     val previewHeight = with(LocalDensity.current) {
         NoteFontSize.Sizes.last().value.toDp() * NoteLineSpacing.MaxScaleFactor * 5f + 16.dp
@@ -76,16 +79,10 @@ fun NotePreview(
                     modifier = Modifier.padding(8.dp)
                 )
 
-                NoteDisplayMode.Markdown -> MarkdownText(
-                    markdown = noteText,
-                    syntaxHighlightColor = noteColor.normalizeLightness(0.08f),
-                    syntaxHighlightTextColor = noteTextColor,
-                    style = TextStyle(
-                        color = noteTextColor,
-                        fontSize = noteFontSize.value,
-                        lineHeight = noteFontSize.value * noteLineSpacing.fontScaleFactor
-                    ),
-                    disableLinkMovementMethod = true,
+                NoteDisplayMode.Markdown -> Markdown(
+                    markdownState = rememberMarkdownState(noteText),
+                    colors = markdownColors,
+                    typography = markdownTypography,
                     modifier = Modifier.padding(8.dp)
                 )
             }
