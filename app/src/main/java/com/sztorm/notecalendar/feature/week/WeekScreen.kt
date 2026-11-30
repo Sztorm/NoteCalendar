@@ -38,7 +38,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.core.common.getLocalizedName
 import com.sztorm.notecalendar.core.common.isEven
-import com.sztorm.notecalendar.core.common.normalizeLightness
 import com.sztorm.notecalendar.core.logging.AppLogger
 import com.sztorm.notecalendar.domain.models.toNote
 import com.sztorm.notecalendar.domain.repositories.NoteRepository
@@ -46,6 +45,7 @@ import com.sztorm.notecalendar.feature.app.AppViewModel
 import com.sztorm.notecalendar.feature.day.NoteText
 import com.sztorm.notecalendar.feature.settings.notes.NoteDisplayMode
 import com.sztorm.notecalendar.feature.settings.theme.ThemeColors
+import com.sztorm.notecalendar.feature.settings.theme.markdownColors
 import com.sztorm.notecalendar.ui.components.ActionButton
 import com.sztorm.notecalendar.ui.components.CalendarDateIndicator
 import com.sztorm.notecalendar.ui.components.IconButton
@@ -142,7 +142,7 @@ fun DayRow(
                 displayMode = noteDisplayMode,
                 readOnly = true,
                 markdownTextScrollState = null,
-                syntaxHighlightColor = backgroundColor.normalizeLightness(0.08f),
+                markdownColors = themeColors.markdownColors(),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp, bottom = 16.dp, start = 16.dp, end = 16.dp)

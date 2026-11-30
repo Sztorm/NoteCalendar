@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,7 +54,6 @@ import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.core.common.Corner
 import com.sztorm.notecalendar.core.common.getLocalizedGenitiveCaseName
 import com.sztorm.notecalendar.core.common.getLocalizedName
-import com.sztorm.notecalendar.core.common.normalizeLightness
 import com.sztorm.notecalendar.core.common.remainingDurationFromNow
 import com.sztorm.notecalendar.core.logging.AppLogger
 import com.sztorm.notecalendar.data.models.NoteData
@@ -63,6 +63,7 @@ import com.sztorm.notecalendar.feature.app.AppEvent
 import com.sztorm.notecalendar.feature.app.AppViewModel
 import com.sztorm.notecalendar.feature.settings.theme.cardColors
 import com.sztorm.notecalendar.feature.settings.theme.datePickerColors
+import com.sztorm.notecalendar.feature.settings.theme.markdownColors
 import com.sztorm.notecalendar.feature.settings.theme.textButtonColors
 import com.sztorm.notecalendar.feature.settings.theme.timePickerColors
 import com.sztorm.notecalendar.platform.notifications.AppNotificationManager
@@ -75,6 +76,7 @@ import com.sztorm.notecalendar.ui.components.DatesFrom
 import com.sztorm.notecalendar.ui.components.DayNote
 import com.sztorm.notecalendar.ui.components.InfiniteHorizontalPager
 import com.sztorm.notecalendar.ui.components.TimedContent
+import com.sztorm.notecalendar.ui.theme.scaledMarkdownTypography
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.OffsetDateTime
@@ -879,11 +881,18 @@ private fun DayNote(
                         displayMode = appViewModel.state.noteDisplayMode,
                         fontSize = fontSize,
                         lineHeight = fontSize * appViewModel.state.noteLineSpacing.fontScaleFactor,
+                        markdownTypography = scaledMarkdownTypography(
+                            fontScale = appViewModel.state.noteFontSize.value.value /
+                                MaterialTheme.typography.bodyLarge.fontSize.value,
+                            lineHeightScale = (appViewModel.state.noteFontSize.value *
+                                appViewModel.state.noteLineSpacing.fontScaleFactor).value /
+                                MaterialTheme.typography.bodyLarge.lineHeight.value
+                        ),
                         readOnly = isReadOnly,
                         textColor = themeColors.noteTextColor,
                         cursorColor = themeColors.secondaryColor,
-                        syntaxHighlightColor = themeColors.noteColor
-                            .normalizeLightness(0.08f),
+                        markdownColors = themeColors
+                            .markdownColors(text = themeColors.noteTextColor),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(

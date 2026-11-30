@@ -12,9 +12,13 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.TextUnit
-import com.sztorm.notecalendar.core.common.normalizeLightness
+import com.mikepenz.markdown.m3.Markdown
+import com.mikepenz.markdown.m3.markdownColor
+import com.mikepenz.markdown.m3.markdownTypography
+import com.mikepenz.markdown.model.MarkdownColors
+import com.mikepenz.markdown.model.MarkdownTypography
+import com.mikepenz.markdown.model.rememberMarkdownState
 import com.sztorm.notecalendar.feature.settings.notes.NoteDisplayMode
-import dev.jeziellago.compose.markdowntext.MarkdownText
 
 @Composable
 fun NoteText(
@@ -26,10 +30,10 @@ fun NoteText(
     markdownTextScrollState: ScrollState? = rememberScrollState(),
     fontSize: TextUnit = MaterialTheme.typography.bodyLarge.fontSize,
     lineHeight: TextUnit = MaterialTheme.typography.bodyLarge.lineHeight,
+    markdownTypography: MarkdownTypography = markdownTypography(),
     textColor: Color = MaterialTheme.colorScheme.onSurface,
     cursorColor: Color = MaterialTheme.colorScheme.secondary,
-    syntaxHighlightColor: Color = MaterialTheme.colorScheme.onSurface
-        .normalizeLightness(0.08f),
+    markdownColors: MarkdownColors = markdownColor()
 ) {
     if (!readOnly || displayMode == NoteDisplayMode.PlainText) {
         BasicTextField(
@@ -45,16 +49,13 @@ fun NoteText(
             modifier = modifier
         )
     } else {
-        MarkdownText(
-            markdown = text.text,
-            syntaxHighlightColor = syntaxHighlightColor,
-            syntaxHighlightTextColor = textColor,
-            style = TextStyle(
-                color = textColor,
-                fontSize = fontSize,
-                lineHeight = lineHeight
+        Markdown(
+            markdownState = rememberMarkdownState(
+                content = text.text,
+                lookupLinks = false
             ),
-            disableLinkMovementMethod = true,
+            colors = markdownColors,
+            typography = markdownTypography,
             modifier =
                 if (markdownTextScrollState == null) modifier
                 else modifier.verticalScroll(markdownTextScrollState)
