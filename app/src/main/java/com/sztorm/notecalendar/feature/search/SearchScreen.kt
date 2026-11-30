@@ -54,9 +54,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mikepenz.markdown.m3.Markdown
+import com.mikepenz.markdown.model.rememberMarkdownState
 import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.core.common.isEven
-import com.sztorm.notecalendar.core.common.normalizeLightness
 import com.sztorm.notecalendar.core.common.plus
 import com.sztorm.notecalendar.core.common.toEpochMillis
 import com.sztorm.notecalendar.core.logging.AppLogger
@@ -64,13 +65,14 @@ import com.sztorm.notecalendar.domain.repositories.NoteRepository
 import com.sztorm.notecalendar.feature.app.AppViewModel
 import com.sztorm.notecalendar.feature.settings.theme.ThemeColors
 import com.sztorm.notecalendar.feature.settings.theme.datePickerColors
+import com.sztorm.notecalendar.feature.settings.theme.markdownColors
 import com.sztorm.notecalendar.feature.settings.theme.outlinedTextFieldColors
 import com.sztorm.notecalendar.feature.settings.theme.switchColors
 import com.sztorm.notecalendar.feature.settings.theme.textButtonColors
 import com.sztorm.notecalendar.ui.components.DateRangePickerDialog
 import com.sztorm.notecalendar.ui.components.IconButton
 import com.sztorm.notecalendar.ui.components.TooltipButton
-import dev.jeziellago.compose.markdowntext.MarkdownText
+import com.sztorm.notecalendar.ui.theme.tooltipMarkdownTypography
 import java.time.LocalDate
 
 @Composable
@@ -185,12 +187,14 @@ private fun ColumnScope.SearchFilters(
                         contentColor = themeColors.textColor,
                         containerColor = themeColors.backgroundColorVariant
                     ) {
-                        MarkdownText(
-                            markdown = "Search using a pattern. For example, ``cat|dog`` matches ``cat`` or ``dog``, while ``\\d+`` matches one or more digits, such as ``24``.", //stringResource(R.string.RegularExpression_Tooltip)), // TODO
-                            syntaxHighlightColor = themeColors.backgroundColorVariant
-                                .normalizeLightness(0.08f),
-                            syntaxHighlightTextColor = themeColors.textColor,
-                            disableLinkMovementMethod = true
+                        Markdown(
+                            markdownState = rememberMarkdownState(
+                                content = "Search using a pattern. For example, `cat|dog` matches `cat` or `dog`, while `\\d+` matches one or more digits, such as `24`.", //stringResource(R.string.RegularExpression_Tooltip)), // TODO,
+                                lookupLinks = false
+                            ),
+                            colors = themeColors.markdownColors(),
+                            typography = tooltipMarkdownTypography(),
+                            modifier = Modifier
                         )
                     }
                 }
