@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.lerp
+import com.mikepenz.markdown.model.DefaultMarkdownColors
 import com.sztorm.notecalendar.core.common.isEven
 import com.sztorm.notecalendar.feature.settings.notes.ExportNoteBackupPreferenceColors
 import com.sztorm.notecalendar.feature.settings.notes.ExportNoteBackupPreferenceDialogColors
@@ -283,3 +284,18 @@ fun ThemeColors.importNoteBackupPreferenceColors() = ImportNoteBackupPreferenceC
         cardColors = cardColors()
     )
 )
+
+@Composable
+fun ThemeColors.markdownColors(
+    text: Color = textColor
+): DefaultMarkdownColors {
+    val codeBackground = text.copy(alpha = 0.1f)
+
+    return DefaultMarkdownColors(
+        text = text,
+        codeBackground = codeBackground,
+        inlineCodeBackground = codeBackground,
+        dividerColor = outlineColor,
+        tableBackground = text.copy(alpha = 0.02f),
+    )
+}
