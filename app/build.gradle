@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace 'com.sztorm.notecalendar'
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
         applicationId 'com.sztorm.notecalendar'
@@ -81,6 +81,9 @@ dependencies {
     implementation 'com.mikepenz:aboutlibraries-core:10.3.0'
     implementation 'com.mikepenz:aboutlibraries:10.3.0'
     implementation 'com.nulab-inc:zxcvbn:1.9.0'
+    implementation 'org.jetbrains:markdown:0.7.18'
+    implementation 'com.mikepenz:multiplatform-markdown-renderer:0.38.1'
+    implementation 'com.mikepenz:multiplatform-markdown-renderer-m3:0.38.1'
 
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.13.4'
