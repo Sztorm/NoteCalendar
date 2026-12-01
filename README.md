@@ -49,6 +49,9 @@ translate it if the automatic translation is not the best fit for your language.
 `%s` - is an argument inside string, provided by the application. It can be a thing like number 
 or date. You need to keep this argument in your translation.
 
+Markdown strings - translation can use basic Markdown formatting like **bold**, or `inline code`, 
+but should preserve the meaning of the original text.
+
 ## License
 
 *NoteCalendar* is licensed under the MIT license.
