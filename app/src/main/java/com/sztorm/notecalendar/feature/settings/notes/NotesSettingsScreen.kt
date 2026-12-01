@@ -197,7 +197,7 @@ fun NotesSettingsScreen(
                 markdownColors = themeColors.markdownColors(text = themeColors.noteTextColor)
             )
             ListPreference(
-                title = "Display mode", // stringResource(R.string.Settings_Notes_DisplayMode) // TODO
+                title = stringResource(R.string.Settings_Notes_DisplayMode),
                 options = NoteDisplayMode.entries.map {
                     ListPreferenceOption(
                         it,

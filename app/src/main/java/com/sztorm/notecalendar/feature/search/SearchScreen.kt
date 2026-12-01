@@ -178,10 +178,10 @@ private fun ColumnScope.SearchFilters(
                 )
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(text = "Regular expression")//stringResource(R.string.RegularExpression)) // TODO
+                Text(text = stringResource(R.string.RegularExpression))
                 TooltipButton(
                     icon = painterResource(R.drawable.icon_outline_rounded_info),
-                    contentDescription = "About regular expressions", //stringResource(R.string.RegularExpression_ContentDescription)) // TODO
+                    contentDescription = stringResource(R.string.RegularExpression_ContentDescription)
                 ) {
                     PlainTooltip(
                         contentColor = themeColors.textColor,
@@ -189,7 +189,7 @@ private fun ColumnScope.SearchFilters(
                     ) {
                         Markdown(
                             markdownState = rememberMarkdownState(
-                                content = "Search using a pattern. For example, `cat|dog` matches `cat` or `dog`, while `\\d+` matches one or more digits, such as `24`.", //stringResource(R.string.RegularExpression_Tooltip)), // TODO,
+                                content = stringResource(R.string.RegularExpression_Tooltip),
                                 lookupLinks = false
                             ),
                             colors = themeColors.markdownColors(),

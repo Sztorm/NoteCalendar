@@ -89,6 +89,9 @@
     <string name="PasswordStrength_Strong">Strong</string>
     <string name="PasswordStrength_Weak">Weak</string>
     <string name="Password_Error">Password is incorrect</string>
+    <string name="RegularExpression">Regular expression</string>
+    <string name="RegularExpression_ContentDescription">About regular expressions</string>
+    <string name="RegularExpression_Tooltip">Search using a pattern. `cat|dog` matches `cat` or `dog`, while `\\d+` matches one or more digits, such as `24`.</string>
     <string name="RemoveDateRangeFilter">Remove date range filter</string>
     <string name="Saturday">\?</string>
     <string name="Saturday_Short">\?</string>
@@ -110,6 +113,7 @@
     <string name="Settings_About_License">License</string>
     <string name="Settings_About_PrivacyPolicy">Privacy policy</string>
     <string name="Settings_About_SourceCode">Source code</string>
+    <string name="Settings_About_Translations">Translations</string>
     <string name="Settings_About_Version">Version</string>
     <string name="Settings_Calendar">Calendar</string>
     <string name="Settings_Calendar_FirstDayOfWeek">First day of week</string>
@@ -120,6 +124,9 @@
     <string name="Settings_Notes_DeleteAllNotes_DialogMessage">This action will permanently delete all notes.</string>
     <string name="Settings_Notes_DeleteAllNotes_DialogTitle">Delete all notes?</string>
     <string name="Settings_Notes_DeleteNotesDateRange">Delete notes from date range</string>
+    <string name="Settings_Notes_DisplayMode">Display mode</string>
+    <string name="Settings_Notes_DisplayMode_Markdown_Summary">Displays Markdown formatting, such as **bold** and # headings.</string>
+    <string name="Settings_Notes_DisplayMode_PlainText">Plain text</string>
     <string name="Settings_Notes_ExportNotesBackup">Export notes backup</string>
     <string name="Settings_Notes_ExportNotesBackup_DialogTitle">Notes backup export</string>
     <string name="Settings_Notes_FontSize">Font size</string>

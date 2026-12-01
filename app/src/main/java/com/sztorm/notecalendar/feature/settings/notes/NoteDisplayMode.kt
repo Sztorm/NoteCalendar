@@ -2,13 +2,15 @@ package com.sztorm.notecalendar.feature.settings.notes
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.res.stringResource
+import com.sztorm.notecalendar.R
 
 enum class NoteDisplayMode { PlainText, Markdown }
 
 @Composable
 @ReadOnlyComposable
 fun NoteDisplayMode.getLocalizedName() = when (this) {
-    NoteDisplayMode.PlainText -> "Plain text"//stringResource(R.string.Settings_Notes_DisplayMode_PlainText) // TODO
+    NoteDisplayMode.PlainText -> stringResource(R.string.Settings_Notes_DisplayMode_PlainText)
     NoteDisplayMode.Markdown -> "Markdown"
 }
 
@@ -16,5 +18,5 @@ fun NoteDisplayMode.getLocalizedName() = when (this) {
 @ReadOnlyComposable
 fun NoteDisplayMode.getLocalizedSummary() = when (this) {
     NoteDisplayMode.PlainText -> null
-    NoteDisplayMode.Markdown -> "Displays Markdown formatting, such as **bold** and # headings." //stringResource(R.string.Settings_Notes_DisplayMode_Markdown_Summary) // TODO
+    NoteDisplayMode.Markdown -> stringResource(R.string.Settings_Notes_DisplayMode_Markdown_Summary)
 }

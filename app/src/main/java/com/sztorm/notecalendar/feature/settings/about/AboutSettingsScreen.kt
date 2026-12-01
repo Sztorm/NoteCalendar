@@ -213,7 +213,7 @@ fun AboutSettingsScreen(
             }
         )
         AboutPreference(
-            title = "Translations",//stringResource(R.string.Settings_About_Translations), // TODO
+            title = stringResource(R.string.Settings_About_Translations),
             summary = {
                 Link(
                     text = AppInfo.TRANSLATIONS_SITE_NAME,

@@ -89,6 +89,9 @@
     <string name="PasswordStrength_Strong">Silne</string>
     <string name="PasswordStrength_Weak">Słabe</string>
     <string name="Password_Error">Hasło jest błędne</string>
+    <string name="RegularExpression">Wyrażenie regularne</string>
+    <string name="RegularExpression_ContentDescription">O wyrażeniach regularnych</string>
+    <string name="RegularExpression_Tooltip">Szukaj według wzorca. `kot|pies` wyszukuje `kot` lub `pies`, a `\\d+` wyszukuje jedną lub więcej cyfr, np. `24`.</string>
     <string name="RemoveDateRangeFilter">Usuń filtr zakresu dat</string>
     <string name="Saturday">Sobota</string>
     <string name="Saturday_Short">Sob</string>
@@ -110,6 +113,7 @@
     <string name="Settings_About_License">Licencja</string>
     <string name="Settings_About_PrivacyPolicy">Polityka prywatności</string>
     <string name="Settings_About_SourceCode">Kod źródłowy</string>
+    <string name="Settings_About_Translations">Tłumaczenia</string>
     <string name="Settings_About_Version">Wersja</string>
     <string name="Settings_Calendar">Kalendarz</string>
     <string name="Settings_Calendar_FirstDayOfWeek">Pierwszy dzień tygodnia</string>
@@ -120,6 +124,9 @@
     <string name="Settings_Notes_DeleteAllNotes_DialogMessage">Ta czynność usunie wszystkie notatki bezpowrotnie.</string>
     <string name="Settings_Notes_DeleteAllNotes_DialogTitle">Usunąć wszystkie notatki?</string>
     <string name="Settings_Notes_DeleteNotesDateRange">Usuń notatki z okresu</string>
+    <string name="Settings_Notes_DisplayMode">Tryb wyświetlania</string>
+    <string name="Settings_Notes_DisplayMode_Markdown_Summary">Wyświetla formatowanie Markdown, takie jak **pogrubienie** i # nagłówki.</string>
+    <string name="Settings_Notes_DisplayMode_PlainText">Zwykły tekst</string>
     <string name="Settings_Notes_ExportNotesBackup">Eksportuj kopię zapasową notatek</string>
     <string name="Settings_Notes_ExportNotesBackup_DialogTitle">Eksport kopii zapasowej notatek</string>
     <string name="Settings_Notes_FontSize">Rozmiar czcionki</string>
