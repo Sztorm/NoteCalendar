@@ -213,6 +213,27 @@ fun AboutSettingsScreen(
             }
         )
         AboutPreference(
+            title = "Translations",//stringResource(R.string.Settings_About_Translations), // TODO
+            summary = {
+                Link(
+                    text = AppInfo.TRANSLATIONS_SITE_NAME,
+                    url = AppInfo.TRANSLATIONS_URL
+                )
+            },
+            onCopy = {
+                coroutineScope.launch {
+                    clipboardManager.setClipEntry(
+                        ClipEntry(
+                            ClipData.newPlainText(
+                                "translations url",
+                                AppInfo.TRANSLATIONS_URL
+                            )
+                        )
+                    )
+                }
+            }
+        )
+        AboutPreference(
             title = stringResource(R.string.Settings_About_License),
             summary = {
                 Link(
