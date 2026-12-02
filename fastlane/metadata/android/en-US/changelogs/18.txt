@@ -1,0 +1,4 @@
+* Added Galician translation (thanks @JaniBuni!)
+* Added Ukrainian translation (thanks @draskold!)
+* Added an option to search using regular expressions. (#25)
+* Added a setting to choose how notes are displayed: plain text or Markdown. (#25)
