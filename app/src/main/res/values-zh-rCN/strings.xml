@@ -59,7 +59,7 @@
     <string name="Settings_Licenses">许可</string>
     <string name="Settings_Notes">笔记</string>
     <string name="Settings_Notes_DeleteAllNotes">删除所有笔记</string>
-    <string name="Settings_Notes_DeleteAllNotes_DialogMessage">此操作将删除所有笔记。</string>
+    <string name="Settings_Notes_DeleteAllNotes_DialogMessage">此操作将永久删除所有笔记。</string>
     <string name="Settings_Notes_DeleteAllNotes_DialogTitle">删除所有笔记？</string>
     <string name="Settings_Notes_DeleteNotesDateRange">删除指定日期范围内的笔记</string>
     <string name="Settings_Notifications">通知</string>
@@ -162,4 +162,11 @@
     <string name="Settings_Other_Reminders">提醒</string>
     <string name="ToggleFilters">显示/隐藏筛选</string>
     <string name="Top">顶部</string>
+    <string name="RegularExpression">正则表达式</string>
+    <string name="RegularExpression_ContentDescription">关于正则表达式</string>
+    <string name="RegularExpression_Tooltip">使用模式进行搜索。`cat|dog` 匹配 `cat` 或 `dog`，而 `\\d+` 匹配一个或多个数字，例如 `24`。</string>
+    <string name="Settings_About_Translations">翻译</string>
+    <string name="Settings_Notes_DisplayMode">显示模式</string>
+    <string name="Settings_Notes_DisplayMode_Markdown_Summary">显示 Markdown 格式，例如 **粗体** 和 # 标题。</string>
+    <string name="Settings_Notes_DisplayMode_PlainText">纯文本</string>
 </resources>
