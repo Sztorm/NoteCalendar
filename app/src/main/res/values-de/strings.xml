@@ -115,4 +115,16 @@
     <string name="Message_NotificationPermissionDenied">Benachrichtigungsberechtigung wurde verweigert</string>
     <string name="OpenReminderDialog">Erinnerungsdialog öffnen</string>
     <string name="PasswordStrength_Moderate">Mäßig</string>
+    <string name="Settings_About_Translations">Übersetzungen</string>
+    <string name="DateRange">Datumsbereich</string>
+    <string name="Filters">Filter</string>
+    <string name="GoToSelectedDate">Zum ausgewählten Datum gehen</string>
+    <string name="NoResults">Keine Ergebnisse</string>
+    <string name="RegularExpression">Regulärer Ausdruck</string>
+    <string name="RegularExpression_ContentDescription">Über reguläre Ausdrücke</string>
+    <string name="RemoveDateRangeFilter">Filter für den Datumsbereich entfernen</string>
+    <string name="Search">Suchen</string>
+    <string name="SearchFailed">Suche fehlgeschlagen</string>
+    <string name="Select">Auswählen</string>
+    <string name="Settings_About_Basic">Basis</string>
 </resources>
