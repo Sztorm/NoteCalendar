@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults.outlinedIconButtonColors
@@ -117,7 +116,6 @@ private fun ColorPickerTab.title(texts: ColorPickerTexts) = when (this) {
     is ColorPickerTab.Rgb -> texts.rgbTitle
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ColorPicker(
     state: ColorPickerState,

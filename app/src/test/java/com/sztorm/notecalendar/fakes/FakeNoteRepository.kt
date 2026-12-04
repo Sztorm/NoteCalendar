@@ -34,12 +34,12 @@ class FakeNoteRepository(notes: List<NoteData>) : NoteRepository {
         return size
     }
 
-    override fun getAll(): List<NoteData> = notes.map { (_, note) -> note }
+    override fun getAll(): List<NoteData> = notes.map { [_, note] -> note }
 
     override fun getBy(date: LocalDate): NoteData? = notes.getOrDefault(date.toString(), null)
 
     override fun getBy(yearMonth: YearMonth): List<NoteData> =
         notes
-            .filter { (date, _) -> LocalDate.parse(date).yearMonth == yearMonth }
-            .map { (_, note) -> note }
+            .filter { [date, _] -> LocalDate.parse(date).yearMonth == yearMonth }
+            .map { [_, note] -> note }
 }

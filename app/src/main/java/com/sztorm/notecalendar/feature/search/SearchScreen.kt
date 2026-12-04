@@ -412,8 +412,8 @@ private fun ColumnScope.SearchResults(
                 ) {
                     items(
                         items = uiState.results.mapIndexed { i, note -> i to note },
-                        key = { (_, result) -> result.note.date }
-                    ) { (index, result) ->
+                        key = { [_, result] -> result.note.date }
+                    ) { [index, result] ->
                         SearchResultRow(
                             index = index,
                             result = result,

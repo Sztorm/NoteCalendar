@@ -47,7 +47,7 @@ class FileRepositoryImpl(val activity: ComponentActivity) : FileRepository {
         val savedFileData = savedFilesQueue.removeFirstOrNull()
 
         savedFileData?.let {
-            val (fileContent, onSaveResult) = savedFileData
+            val [fileContent, onSaveResult] = savedFileData
 
             if (result.resultCode == RESULT_OK) {
                 when (val uri = result.data?.data) {

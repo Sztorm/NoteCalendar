@@ -423,7 +423,7 @@ fun Color.toHsl() = FloatArray(3).apply {
 }
 
 fun Color.toHexCodeFormat(includeAlpha: Boolean = false): String {
-    val (r, g, b, a) = toColorRGBA32()
+    val [r, g, b, a] = toColorRGBA32()
 
     return when {
         includeAlpha ->

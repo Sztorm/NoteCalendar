@@ -42,7 +42,7 @@ class SearchScreenViewModel(
             searchRequests
                 .debounce(300.milliseconds)
                 .distinctUntilChanged()
-                .collectLatest { (query, filters) ->
+                .collectLatest { [query, filters] ->
                     if (query.isBlank()) {
                         _state.update {
                             it.copy(uiState = SearchUiState.Success(emptyList()))
@@ -93,7 +93,7 @@ class SearchScreenViewModel(
                                         }
                                     }
                                 }
-                                .sortedByDescending { (note, _) -> note.date }
+                                .sortedByDescending { (note) -> note.date }
                         }
 
                         _state.update {

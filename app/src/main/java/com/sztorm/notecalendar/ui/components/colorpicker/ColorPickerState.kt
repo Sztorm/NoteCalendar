@@ -42,7 +42,7 @@ var ColorPickerState.rgba: RgbaColor
     }
 
 fun ColorPickerState.toHexCodeFormat(hasAlpha: Boolean = false): String {
-    val (r, g, b, a) = rgb
+    val [r, g, b, a] = rgb
         .toColor()
         .copy(alpha = alpha)
         .toColorRGBA32()
@@ -53,7 +53,7 @@ fun ColorPickerState.toHexCodeFormat(hasAlpha: Boolean = false): String {
 }
 
 fun ColorPickerState.toHslFormat(hasAlpha: Boolean = false): String {
-    val (h, s, l) = hsl
+    val [h, s, l] = hsl
 
     return if (hasAlpha) {
         "hsla(%.0f, %.0f%%, %.0f%%, %.0f%%)".format(h, s * 100f, l * 100f, alpha * 100f)
@@ -61,7 +61,7 @@ fun ColorPickerState.toHslFormat(hasAlpha: Boolean = false): String {
 }
 
 fun ColorPickerState.toHsvFormat(hasAlpha: Boolean = false): String {
-    val (h, s, v) = hsv
+    val [h, s, v] = hsv
 
     return if (hasAlpha) {
         "hsva(%.0f, %.0f%%, %.0f%%, %.0f%%)".format(h, s * 100f, v * 100f, alpha * 100f)
@@ -69,7 +69,7 @@ fun ColorPickerState.toHsvFormat(hasAlpha: Boolean = false): String {
 }
 
 fun ColorPickerState.toRgbFormat(hasAlpha: Boolean = false): String {
-    val (r, g, b, a) = rgb
+    val [r, g, b, a] = rgb
         .toColor()
         .copy(alpha = alpha)
         .toColorRGBA32()

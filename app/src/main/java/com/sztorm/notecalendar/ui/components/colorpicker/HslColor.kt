@@ -27,7 +27,7 @@ data class HslColor(val hue: Float, val saturation: Float, val lightness: Float)
     }
 
     fun toRgb(): RgbColor {
-        val (r, g, b) = Color.hsl(hue, saturation, lightness)
+        val [r, g, b] = Color.hsl(hue, saturation, lightness)
 
         return RgbColor(r, g, b)
     }
@@ -99,8 +99,8 @@ fun parseHslCodeOrNull(hslCode: CharSequence): HslaColor? {
 }
 
 fun Color.toHslColor() = toHsl()
-    .let { (h, s, l) -> HslColor(h, s, l) }
+    .let { [h, s, l] -> HslColor(h, s, l) }
 
 @Suppress("unused")
 fun Color.toHslaColor() = toHsl()
-    .let { (h, s, l) -> HslaColor(HslColor(h, s, l), alpha) }
+    .let { [h, s, l] -> HslaColor(HslColor(h, s, l), alpha) }

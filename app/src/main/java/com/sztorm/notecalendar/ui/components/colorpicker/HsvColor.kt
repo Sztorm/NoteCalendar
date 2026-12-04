@@ -25,7 +25,7 @@ data class HsvColor(val hue: Float, val saturation: Float, val value: Float) {
     }
 
     fun toRgb(): RgbColor {
-        val (r, g, b) = Color.hsv(hue, saturation, value)
+        val [r, g, b] = Color.hsv(hue, saturation, value)
 
         return RgbColor(r, g, b)
     }
@@ -97,8 +97,8 @@ fun parseHsvCodeOrNull(hsvCode: CharSequence): HsvaColor? {
 }
 
 fun Color.toHsvColor() = toHsv()
-    .let { (h, s, v) -> HsvColor(h, s, v) }
+    .let { [h, s, v] -> HsvColor(h, s, v) }
 
 @Suppress("unused")
 fun Color.toHsvaColor() = toHsv()
-    .let { (h, s, v) -> HsvaColor(HsvColor(h, s, v), alpha) }
+    .let { [h, s, v] -> HsvaColor(HsvColor(h, s, v), alpha) }

@@ -64,7 +64,7 @@ class NoteRepositoryImpl(val logger: AppLogger) : NoteRepository {
     }
 
     override fun getBy(yearMonth: YearMonth): List<NoteData> {
-        val (year, month) = yearMonth
+        val [year, month] = yearMonth
         val yearString = year.toString().padStart(length = 4, padChar = '0')
         val monthString = month.value.toString().padStart(length = 2, padChar = '0')
         val result = SugarRecord.find(

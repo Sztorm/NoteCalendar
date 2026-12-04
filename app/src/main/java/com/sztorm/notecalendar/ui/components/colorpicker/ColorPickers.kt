@@ -73,10 +73,10 @@ private fun drawWithCompositeBrush(
     brushBlendModePairs.isEmpty() -> {}
 
     Build.VERSION.SDK_INT >= 29 -> {
-        var (finalBrush, initialBlendMode) = brushBlendModePairs.first()
+        var [finalBrush, initialBlendMode] = brushBlendModePairs.first()
 
         for (i in 1 until brushBlendModePairs.size) {
-            val (brush, blendMode) = brushBlendModePairs[i]
+            val [brush, blendMode] = brushBlendModePairs[i]
             finalBrush = finalBrush
                 .let { Brush.composite(it, brush, blendMode) }
         }
@@ -264,7 +264,7 @@ private fun DrawScope.drawHsvTriangle(triangle: RegularTriangle, hue: Float) {
         SolidColor(Color.White) to BlendMode.SrcOver,
         hueToTransparentGradient to BlendMode.SrcOver,
         blackToTransparentGradient to BlendMode.SrcOver,
-    ) { (brush, blendMode) ->
+    ) { [brush, blendMode] ->
         drawPath(
             path = trianglePath,
             brush = brush,
@@ -300,7 +300,7 @@ private fun DrawScope.drawHslSquare(square: Square, hue: Float) {
     drawWithCompositeBrush(
         hueToGrayGradient to BlendMode.SrcOver,
         whiteToBlackGradient to BlendMode.SrcOver,
-    ) { (brush, blendMode) ->
+    ) { [brush, blendMode] ->
         drawPath(
             path = squarePath,
             brush = brush,
@@ -330,7 +330,7 @@ private fun DrawScope.drawRgbCircle(circle: Circle) {
     drawWithCompositeBrush(
         hueGradient to BlendMode.SrcOver,
         whiteGradient to BlendMode.SrcOver,
-    ) { (brush, blendMode) ->
+    ) { [brush, blendMode] ->
         drawCircle(
             brush = brush,
             radius = circle.radius,
@@ -429,7 +429,7 @@ private fun DrawScope.drawAlphaRectangle(
     val alphaBoxSize = size.width * 0.03f
     val rows = (rectangle.height / alphaBoxSize).toInt()
     val cols = (rectangle.width / alphaBoxSize).toInt()
-    val (initialX, initialY) = rectangle.pointC.toCanvasSpace(canvasSize) -
+    val [initialX, initialY] = rectangle.pointC.toCanvasSpace(canvasSize) -
         Vector2F(0f, (rows + 1) * 0.5f * alphaBoxSize)
 
     drawRoundRect(
@@ -530,7 +530,7 @@ private fun DrawScope.drawColorSelector(
         .coerceIn(0f, 1f)
 
     if (supportsAlphaPicking) {
-        val (initialX, initialY) =
+        val [initialX, initialY] =
             position.toCanvasSpace(canvasSize) - Vector2F(radius * 1.5f, radius * 3f)
         val alphaBoxSize = size.width * 0.03f
         val size = Size(radius * 2.5f, radius * 3f)
