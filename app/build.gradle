@@ -3,7 +3,7 @@ plugins {
     id 'org.jetbrains.kotlin.android'
     id 'org.jetbrains.kotlin.plugin.compose'
     id 'org.jetbrains.kotlin.plugin.serialization'
-    id 'com.mikepenz.aboutlibraries.plugin'
+    id 'com.mikepenz.aboutlibraries.plugin.android'
     id 'de.mannodermaus.android-junit5'
 }
 
@@ -53,7 +53,9 @@ kotlin {
 }
 
 aboutLibraries {
-    excludeFields = ['generated']
+    export {
+        excludeFields.add("generated")
+    }
 }
 
 dependencies {
@@ -77,8 +79,7 @@ dependencies {
     implementation 'com.github.satyan:sugar:1.5'
     implementation 'com.jakewharton.timber:timber:5.0.1'
     implementation 'com.lambdapioneer.argon2kt:argon2kt:1.6.0'
-    implementation 'com.mikepenz:aboutlibraries-core:10.3.0'
-    implementation 'com.mikepenz:aboutlibraries:10.3.0'
+    implementation 'com.mikepenz:aboutlibraries-core:15.3.0'
     implementation 'com.nulab-inc:zxcvbn:1.9.0'
     implementation 'org.jetbrains:markdown:0.7.18'
     implementation 'com.mikepenz:multiplatform-markdown-renderer:0.38.1'

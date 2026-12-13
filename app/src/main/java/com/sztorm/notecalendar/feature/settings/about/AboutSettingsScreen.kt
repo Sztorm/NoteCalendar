@@ -281,15 +281,7 @@ fun AboutSettingsScreen(
             titleColor = themeColors.textColor,
             icon = painterResource(R.drawable.icon_outline_rounded_license),
             iconColorFilter = ColorFilter.tint(themeColors.secondaryColor),
-            onClick = {
-                context.startActivity(
-                    LibsBuilder()
-                        .withActivityTitle(title)
-                        .withEdgeToEdge(true)
-                        .withSearchEnabled(true)
-                        .intent(context)
-                )
-            }
+            onClick = {}
         )
     }
 }
