@@ -1,202 +1,303 @@
 package com.sztorm.notecalendar.ui.components.preferences
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+private fun SubpreferenceScreen(
+    title: @Composable () -> Unit,
+    navigationIcon: @Composable (() -> Unit),
+    scrollBehavior: TopAppBarScrollBehavior,
+    actions: @Composable (RowScope.() -> Unit) = {},
+    allowExpansion: Boolean = true,
+    topBarCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    topBarExpandedColor: Color = MaterialTheme.colorScheme.surface,
+    content: @Composable (paddingValues: PaddingValues) -> Unit
+) = Scaffold(
+    topBar = {
+        Column(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            MaterialTheme(
+                typography = MaterialTheme.typography.copy(
+                    headlineMedium = MaterialTheme.typography.headlineMedium.copy(
+                        fontSize = if (allowExpansion) 36.sp else 22.sp
+                    ),
+                    titleLarge = MaterialTheme.typography.titleLarge.copy(
+                        fontSize = 22.sp
+                    )
+                )
+            ) {
+                LargeTopAppBar(
+                    title = title,
+                    navigationIcon = navigationIcon,
+                    actions = actions,
+                    scrollBehavior = scrollBehavior,
+                    collapsedHeight = 60.dp,
+                    expandedHeight = 164.dp,
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = topBarExpandedColor,
+                        scrolledContainerColor = topBarCollapsedColor,
+                    )
+                )
+            }
+        }
+    },
+    content = content
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
 fun SubpreferenceScreen(
     title: String,
-    onBackButtonClick: () -> Unit,
+    navigationIcon: Painter,
+    onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
-    backButtonIcon: Painter,
-    iconTint: Color = LocalContentColor.current,
-    titleExpandedColor: Color = MaterialTheme.colorScheme.onBackground,
-    titleCollapsedColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
-    backgroundExpandedColor: Color = MaterialTheme.colorScheme.background,
-    backgroundCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
     scrollState: ScrollState = rememberScrollState(),
+    navigationContentDescription: String? = null,
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
+    iconTint: Color = MaterialTheme.colorScheme.onSurface,
+    topBarCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    topBarExpandedColor: Color = MaterialTheme.colorScheme.surface,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
-        canScroll = { scrollState.canScrollBackward || scrollState.canScrollForward }
-    )
-    val isAppBarExpanded by remember {
-        derivedStateOf { scrollBehavior.state.collapsedFraction < 0.7f }
-    }
-    val topBarColors = TopAppBarDefaults.topAppBarColors(
-        containerColor = Color.Transparent,
-        scrolledContainerColor = Color.Transparent,
-        navigationIconContentColor = iconTint
-    )
-    Scaffold(
-        topBar = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(
-                        lerp(
-                            backgroundExpandedColor,
-                            backgroundCollapsedColor,
-                            scrollBehavior.state.collapsedFraction
-                        )
-                    )
-            ) {
-                CollapsedAppBar(
-                    title = title,
-                    textColor = titleCollapsedColor,
-                    backButtonIcon = backButtonIcon,
-                    onBackButtonClick = onBackButtonClick,
-                    topBarColors = topBarColors,
-                    visible = !isAppBarExpanded
-                )
-                ExpandedAppBar(
-                    title = title,
-                    textColor = titleExpandedColor,
-                    scrollBehavior = scrollBehavior,
-                    topBarColors = topBarColors,
-                    visible = isAppBarExpanded
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    SubpreferenceScreen(
+        title = {
+            Text(
+                text = title,
+                color = titleColor,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+        },
+        navigationIcon = {
+            IconButton(onClick = onNavigateUp) {
+                Icon(
+                    painter = navigationIcon,
+                    contentDescription = navigationContentDescription,
+                    tint = iconTint
                 )
             }
         },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+        scrollBehavior = scrollBehavior,
+        topBarCollapsedColor = topBarCollapsedColor,
+        topBarExpandedColor = topBarExpandedColor
     ) { paddingValues ->
         Column(
             modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .padding(paddingValues)
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .verticalScroll(scrollState)
         ) {
-
             this.content()
         }
     }
-
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CollapsedAppBar(
-    modifier: Modifier = Modifier,
+fun LazySubpreferenceScreen(
     title: String,
-    textColor: Color,
-    backButtonIcon: Painter,
-    topBarColors: TopAppBarColors,
-    onBackButtonClick: () -> Unit,
-    visible: Boolean
+    navigationIcon: Painter,
+    onNavigateUp: () -> Unit,
+    modifier: Modifier = Modifier,
+    state: LazyListState = rememberLazyListState(),
+    navigationContentDescription: String? = null,
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
+    iconTint: Color = MaterialTheme.colorScheme.onSurface,
+    topBarCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    topBarExpandedColor: Color = MaterialTheme.colorScheme.surface,
+    content: LazyListScope.() -> Unit
 ) {
-    TopAppBar(
-        modifier = modifier,
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+
+    SubpreferenceScreen(
+        title = {
+            Text(
+                text = title,
+                color = titleColor,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+            )
+        },
         navigationIcon = {
-            IconButton(onClick = onBackButtonClick) {
+            IconButton(onClick = onNavigateUp) {
                 Icon(
-                    painter = backButtonIcon,
-                    contentDescription = null,
+                    painter = navigationIcon,
+                    contentDescription = navigationContentDescription,
+                    tint = iconTint
                 )
             }
         },
-        title = {
-            AnimatedVisibility(
-                visible = visible,
-                enter = fadeIn(animationSpec = tween()),
-                exit = fadeOut(animationSpec = tween()),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.padding(horizontal = 20.dp)
-                ) {
-                    Text(
-                        text = title,
-                        color = textColor,
-                        fontSize = 20.sp
-                    )
-                }
-            }
-        },
-        expandedHeight = 56.dp,
-        colors = topBarColors
-    )
+        scrollBehavior = scrollBehavior,
+        topBarCollapsedColor = topBarCollapsedColor,
+        topBarExpandedColor = topBarExpandedColor
+    ) { paddingValues ->
+        LazyColumn(
+            state = state,
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(paddingValues)
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+        ) {
+            this.content()
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ExpandedAppBar(
-    modifier: Modifier = Modifier,
+fun SearchableSubpreferenceScreen(
     title: String,
-    textColor: Color,
-    topBarColors: TopAppBarColors,
-    scrollBehavior: TopAppBarScrollBehavior,
-    visible: Boolean
+    query: String,
+    searchMode: Boolean,
+    navigationIcon: Painter,
+    searchIcon: Painter,
+    onNavigateUp: () -> Unit,
+    onSearchModeEnter: () -> Unit,
+    onSearchModeExit: () -> Unit,
+    onQueryChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    queryPlaceholder: String = "",
+    onQueryClear: (() -> Unit)? = null,
+    clearSearchIcon: Painter? = null,
+    navigationContentDescription: String? = null,
+    searchEnterContentDescription: String? = null,
+    clearSearchContentDescription: String? = null,
+    state: LazyListState = rememberLazyListState(),
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
+    iconTint: Color = MaterialTheme.colorScheme.onSurface,
+    topBarCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
+    topBarExpandedColor: Color = MaterialTheme.colorScheme.surface,
+    placeholderColor: Color = MaterialTheme.colorScheme.outline,
+    content: LazyListScope.() -> Unit
 ) {
-    val expandedAppBarHeight = 116.dp
-    val headerTranslation = expandedAppBarHeight * 0.5f
-
-    TopAppBar(
-        modifier = modifier,
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val topAppBarState = rememberTopAppBarState()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(
+        state = topAppBarState,
+        canScroll = { !searchMode }
+    )
+    SubpreferenceScreen(
         title = {
-            AnimatedVisibility(
-                visible = visible,
-                enter = fadeIn(animationSpec = tween()),
-                exit = fadeOut(animationSpec = tween()),
-                modifier = Modifier.graphicsLayer {
-                    translationY =
-                        scrollBehavior.state.collapsedFraction * -headerTranslation.toPx()
-                    alpha = (1f - scrollBehavior.state.collapsedFraction * 2f).coerceIn(0f, 1f)
-                }
-            ) {
-                Row(
-                    modifier = Modifier.padding(
-                        start = 8.dp, end = 8.dp, top = 32.dp, bottom = 0.dp
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (searchMode) {
+                    OutlinedTextField(
+                        value = query,
+                        onValueChange = onQueryChange,
+                        placeholder = { Text(text = queryPlaceholder) },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions =
+                            KeyboardActions(onSearch = { keyboardController?.hide() }),
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            errorBorderColor = Color.Transparent,
+                            focusedBorderColor = Color.Transparent,
+                            disabledBorderColor = Color.Transparent,
+                            unfocusedBorderColor = Color.Transparent,
+                            focusedPlaceholderColor = placeholderColor,
+                            unfocusedPlaceholderColor = placeholderColor
+                        )
                     )
-                ) {
+                } else {
                     Text(
                         text = title,
-                        color = textColor,
-                        fontSize = 36.sp
+                        color = titleColor,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 0.dp)
                     )
                 }
             }
         },
-        colors = topBarColors,
-        expandedHeight = expandedAppBarHeight,
-        windowInsets = WindowInsets(),
+        actions = {
+            if (searchMode) {
+                if (onQueryClear != null && clearSearchIcon != null) {
+                    IconButton(onClick = onQueryClear) {
+                        Icon(
+                            painter = clearSearchIcon,
+                            contentDescription = clearSearchContentDescription,
+                            tint = iconTint
+                        )
+                    }
+                }
+            } else {
+                IconButton(
+                    onClick = {
+                        onSearchModeEnter()
+                        topAppBarState.heightOffset = topAppBarState.heightOffsetLimit
+                    }
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            painter = searchIcon,
+                            contentDescription = searchEnterContentDescription,
+                            tint = iconTint
+                        )
+                    }
+                }
+            }
+        },
+        navigationIcon = {
+            IconButton(onClick = if (searchMode) onSearchModeExit else onNavigateUp) {
+                Icon(
+                    painter = navigationIcon,
+                    contentDescription = navigationContentDescription,
+                    tint = iconTint
+                )
+            }
+        },
+        allowExpansion = !searchMode,
         scrollBehavior = scrollBehavior,
-    )
+        topBarCollapsedColor = topBarCollapsedColor,
+        topBarExpandedColor = topBarExpandedColor
+    ) { paddingValues ->
+        LazyColumn(
+            state = state,
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(paddingValues)
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+        ) {
+            this.content()
+        }
+    }
 }

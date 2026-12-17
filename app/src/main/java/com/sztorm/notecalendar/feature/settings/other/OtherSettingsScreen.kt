@@ -35,9 +35,9 @@ fun OtherSettingsScreen(
 
     SubpreferenceScreen(
         title = stringResource(R.string.Settings_Other),
-        backButtonIcon = painterResource(R.drawable.icon_rounded_arrow_back),
+        navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
         iconTint = themeColors.textColor,
-        onBackButtonClick = onBackButtonClick
+        onNavigateUp = onBackButtonClick
     ) {
         CategoryPreference(
             title = stringResource(R.string.Settings_Other_Interface),

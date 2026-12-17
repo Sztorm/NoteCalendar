@@ -73,9 +73,9 @@ fun ThemeSettingsScreen(
     )
     SubpreferenceScreen(
         title = stringResource(R.string.Settings_Theme),
-        backButtonIcon = painterResource(R.drawable.icon_rounded_arrow_back),
+        navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
         iconTint = themeColors.textColor,
-        onBackButtonClick = onBackButtonClick,
+        onNavigateUp = onBackButtonClick
     ) {
         CategoryPreference(
             title = stringResource(R.string.Settings_Theme_PresetTheme),

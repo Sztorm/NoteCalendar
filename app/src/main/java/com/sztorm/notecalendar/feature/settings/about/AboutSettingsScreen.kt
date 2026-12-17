@@ -22,7 +22,6 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.LocalClipboard
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -36,7 +35,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mikepenz.aboutlibraries.LibsBuilder
 import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.feature.app.AppViewModel
 import com.sztorm.notecalendar.ui.components.preferences.Preference
@@ -148,18 +146,18 @@ private fun AboutPreference(
 @Composable
 fun AboutSettingsScreen(
     appViewModel: AppViewModel,
+    onLicensesClick: () -> Unit,
     onBackButtonClick: () -> Unit
 ) {
     val themeColors = appViewModel.state.themeColors
-    val context = LocalContext.current
     val clipboardManager = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
 
     SubpreferenceScreen(
         title = stringResource(R.string.Settings_About),
-        backButtonIcon = painterResource(R.drawable.icon_rounded_arrow_back),
+        navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
         iconTint = themeColors.textColor,
-        onBackButtonClick = onBackButtonClick
+        onNavigateUp = onBackButtonClick
     ) {
         AboutPreference(
             title = stringResource(R.string.Settings_About_Version),
@@ -274,14 +272,12 @@ fun AboutSettingsScreen(
                 }
             }
         )
-        val title = stringResource(R.string.Settings_About_LibraryLicenses)
-
         Preference(
-            title = title,
+            title = stringResource(R.string.Settings_About_LibraryLicenses),
             titleColor = themeColors.textColor,
             icon = painterResource(R.drawable.icon_outline_rounded_license),
             iconColorFilter = ColorFilter.tint(themeColors.secondaryColor),
-            onClick = {}
+            onClick = onLicensesClick
         )
     }
 }

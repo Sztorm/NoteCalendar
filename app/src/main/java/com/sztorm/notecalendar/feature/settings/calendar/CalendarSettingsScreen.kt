@@ -32,9 +32,9 @@ fun CalendarSettingsScreen(
 
     SubpreferenceScreen(
         title = stringResource(R.string.Settings_Calendar),
-        backButtonIcon = painterResource(R.drawable.icon_rounded_arrow_back),
+        navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
         iconTint = themeColors.textColor,
-        onBackButtonClick = onBackButtonClick
+        onNavigateUp = onBackButtonClick
     ) {
         ListPreference(
             title = stringResource(R.string.Settings_Calendar_FirstDayOfWeek),

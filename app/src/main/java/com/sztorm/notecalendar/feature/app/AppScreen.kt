@@ -244,7 +244,7 @@ private fun NavGraphBuilder.appNavGraph(
             onCalendarSettingsClick = { navController.navigate(Screen.Settings.Calendar) },
             onThemeSettingsClick = { navController.navigate(Screen.Settings.Theme) },
             onOtherSettingsClick = { navController.navigate(Screen.Settings.Other) },
-            onAboutClick = { navController.navigate(Screen.Settings.About) },
+            onAboutClick = { navController.navigate(Screen.Settings.About) }
         )
     }
     composable<Screen.Search> {
@@ -340,7 +340,8 @@ private fun NavGraphBuilder.settingsNavGraph(
     ) {
         AboutSettingsScreen(
             appViewModel = viewModel,
-            onBackButtonClick = { navController.navigateUp() }
+            onBackButtonClick = { navController.navigateUp() },
+            onLicensesClick = {}
         )
     }
 }
