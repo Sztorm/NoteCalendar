@@ -169,4 +169,6 @@
     <string name="Settings_Notes_DisplayMode">显示模式</string>
     <string name="Settings_Notes_DisplayMode_Markdown_Summary">显示 Markdown 格式，例如 **粗体** 和 # 标题。</string>
     <string name="Settings_Notes_DisplayMode_PlainText">纯文本</string>
+    <string name="Back">返回</string>
+    <string name="SearchLibraries">搜索库</string>
 </resources>
