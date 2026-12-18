@@ -77,6 +77,7 @@ class ThemeColors(
             surface = backgroundColor,
             onSurface = textColor,
             surfaceVariant = backgroundColorVariant,
+            onSurfaceVariant = textColor,
             outline = outlineColor,
             outlineVariant = outlineColor
         )
@@ -98,6 +99,7 @@ class ThemeColors(
             surface = backgroundColor,
             onSurface = textColor,
             surfaceVariant = backgroundColorVariant,
+            onSurfaceVariant = textColor,
             outline = outlineColor,
             outlineVariant = outlineColor
         )

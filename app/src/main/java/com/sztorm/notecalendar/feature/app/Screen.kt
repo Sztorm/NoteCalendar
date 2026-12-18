@@ -28,7 +28,10 @@ sealed class Screen {
         data object Other : Screen()
 
         @Serializable
-        data object About : Screen()
+        data object About : Screen() {
+            @Serializable
+            data object LibraryLicenses : Screen()
+        }
     }
 
     @Serializable

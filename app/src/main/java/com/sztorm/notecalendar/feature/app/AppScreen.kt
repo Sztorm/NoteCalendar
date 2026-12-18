@@ -59,6 +59,7 @@ import com.sztorm.notecalendar.feature.search.SearchScreen
 import com.sztorm.notecalendar.feature.settings.SettingsScreen
 import com.sztorm.notecalendar.feature.settings.about.AboutSettingsScreen
 import com.sztorm.notecalendar.feature.settings.calendar.CalendarSettingsScreen
+import com.sztorm.notecalendar.feature.settings.licenses.LibraryLicensesSettingsScreen
 import com.sztorm.notecalendar.feature.settings.notes.NotesSettingsScreen
 import com.sztorm.notecalendar.feature.settings.other.NavigationBarPosition
 import com.sztorm.notecalendar.feature.settings.other.OtherSettingsScreen
@@ -287,6 +288,20 @@ private fun NavGraphBuilder.settingsNavGraph(
             animationSpec = tween(300)
         )
     }
+    val evenEnterTransition:
+        (AnimatedContentTransitionScope<NavBackStackEntry>.() -> EnterTransition) = {
+        slideIntoContainer(
+            towards = SlideDirection.Right,
+            animationSpec = tween(300)
+        )
+    }
+    val evenExitTransition:
+        (AnimatedContentTransitionScope<NavBackStackEntry>.() -> ExitTransition) = {
+        slideOutOfContainer(
+            towards = SlideDirection.Left,
+            animationSpec = tween(300)
+        )
+    }
     composable<Screen.Settings.Notes>(
         enterTransition = enterTransition,
         exitTransition = exitTransition
@@ -341,7 +356,19 @@ private fun NavGraphBuilder.settingsNavGraph(
         AboutSettingsScreen(
             appViewModel = viewModel,
             onBackButtonClick = { navController.navigateUp() },
-            onLicensesClick = {}
+            onLicensesClick = {
+                navController.navigate(Screen.Settings.About.LibraryLicenses)
+            }
+        )
+    }
+    composable<Screen.Settings.About.LibraryLicenses>(
+        enterTransition = evenEnterTransition,
+        exitTransition = evenExitTransition
+    ) {
+        LibraryLicensesSettingsScreen(
+            themeColors = viewModel.state.themeColors,
+            showSearch = true,
+            onNavigateUp = { navController.navigateUp() },
         )
     }
 }

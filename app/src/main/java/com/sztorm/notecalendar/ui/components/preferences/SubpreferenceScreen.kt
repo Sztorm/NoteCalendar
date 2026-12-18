@@ -141,6 +141,7 @@ fun LazySubpreferenceScreen(
     onNavigateUp: () -> Unit,
     modifier: Modifier = Modifier,
     state: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     navigationContentDescription: String? = null,
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     iconTint: Color = MaterialTheme.colorScheme.onSurface,
@@ -173,6 +174,7 @@ fun LazySubpreferenceScreen(
     ) { paddingValues ->
         LazyColumn(
             state = state,
+            contentPadding = contentPadding,
             modifier = modifier
                 .fillMaxWidth()
                 .padding(paddingValues)
@@ -203,6 +205,7 @@ fun SearchableSubpreferenceScreen(
     searchEnterContentDescription: String? = null,
     clearSearchContentDescription: String? = null,
     state: LazyListState = rememberLazyListState(),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
     iconTint: Color = MaterialTheme.colorScheme.onSurface,
     topBarCollapsedColor: Color = MaterialTheme.colorScheme.secondaryContainer,
@@ -292,6 +295,7 @@ fun SearchableSubpreferenceScreen(
     ) { paddingValues ->
         LazyColumn(
             state = state,
+            contentPadding = contentPadding,
             modifier = modifier
                 .fillMaxWidth()
                 .padding(paddingValues)
