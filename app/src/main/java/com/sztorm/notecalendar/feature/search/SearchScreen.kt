@@ -94,7 +94,7 @@ private fun SearchTextField(
             IconButton(onClick = onBackButtonClick) {
                 Icon(
                     painter = painterResource(R.drawable.icon_rounded_arrow_back),
-                    contentDescription = null
+                    contentDescription = stringResource(R.string.Back),
                 )
             }
         },

@@ -156,6 +156,7 @@ fun AboutSettingsScreen(
     SubpreferenceScreen(
         title = stringResource(R.string.Settings_About),
         navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
+        navigationContentDescription = stringResource(R.string.Back),
         iconTint = themeColors.textColor,
         onNavigateUp = onBackButtonClick
     ) {
