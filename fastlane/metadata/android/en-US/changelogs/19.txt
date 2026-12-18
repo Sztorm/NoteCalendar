@@ -1,0 +1,7 @@
+* Added Italian translation (thanks @Stefano Macchiavelli!)
+* Updated Chinese translation (thanks @Sketch6580!)
+* Updated German translation (thanks @Atalanttore!)
+* Updated Ukrainian translation (thanks @draskold!)
+* Updated the app's target SDK to 37 (Android 17).
+* Updated the library licenses view to be more consistent with the settings views.
+* Updated accessibility labels.
