@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="Accept">Accetta</string>
+    <string name="AddNote">Aggiungi Nota</string>
+    <string name="AddReminder">Aggiungi promemoria</string>
+    <string name="April">Aprile</string>
+    <string name="April_GenitiveCase">Aprile</string>
+    <string name="August">Agosto</string>
+    <string name="August_GenitiveCase">Agosto</string>
+    <string name="Bottom">In basso</string>
+    <string name="Cancel">Cancella</string>
+    <string name="ClearFilters">Pulisci tutto</string>
+    <string name="ClearSearch">Pulisci ricerca</string>
+    <string name="ColorPicker">Scegli colire</string>
+    <string name="ColorPicker_Alpha">Opacitá</string>
+    <string name="ColorPicker_Blue">Blu</string>
+    <string name="ColorPicker_Green">Verde</string>
+    <string name="ColorPicker_Red">Rosso</string>
+    <string name="ColorPicker_hslLightness">Luminositá</string>
+</resources>

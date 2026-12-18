@@ -162,4 +162,11 @@
     <string name="ClearFilters">Прибрати все</string>
     <string name="December_GenitiveCase">Грудень</string>
     <string name="February_GenitiveCase">Лютий</string>
+    <string name="RegularExpression">Регулярний вираз</string>
+    <string name="RegularExpression_ContentDescription">Про регулярні вирази</string>
+    <string name="RegularExpression_Tooltip">Шукати за шаблоном. `cat|dog` збігається з `cat` чи з `dog`, тоді коли `\\d+` означає одну або більше цифр, на кшталт `24`.</string>
+    <string name="Settings_About_Translations">Переклади</string>
+    <string name="Settings_Notes_DisplayMode">Режим показу</string>
+    <string name="Settings_Notes_DisplayMode_Markdown_Summary">Відображає форматування Markdown, таке як **жирний** та # заголовки.</string>
+    <string name="Settings_Notes_DisplayMode_PlainText">Звичайний текст</string>
 </resources>
