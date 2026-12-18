@@ -8,6 +8,7 @@
     <string name="April_GenitiveCase">Kwietnia</string>
     <string name="August">Sierpień</string>
     <string name="August_GenitiveCase">Sierpnia</string>
+    <string name="Back">Wstecz</string>
     <string name="Bottom">Na dole</string>
     <string name="Cancel">Anuluj</string>
     <string name="ClearFilters">Wyczyść filtry</string>
@@ -98,6 +99,7 @@
     <string name="Save">Zapisz</string>
     <string name="Search">Szukaj</string>
     <string name="SearchFailed">Wyszukiwanie nie powiodło się</string>
+    <string name="SearchLibraries">Szukaj bibliotek</string>
     <string name="SearchNotes">Szukaj notatek</string>
     <string name="Select">Wybierz</string>
     <string name="September">Wrzesień</string>

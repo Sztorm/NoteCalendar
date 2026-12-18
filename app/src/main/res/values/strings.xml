@@ -79,6 +79,7 @@
     <string name="Notification_Note_Title">Today\'s note</string>
     <string name="November">\?</string>
     <string name="November_GenitiveCase">\?</string>
+    <string name="Back">Back</string>
     <string name="October">\?</string>
     <string name="October_GenitiveCase">\?</string>
     <string name="OpenAndEditNote">Open and edit note</string>
@@ -98,6 +99,7 @@
     <string name="Save">Save</string>
     <string name="Search">Search</string>
     <string name="SearchFailed">Search failed</string>
+    <string name="SearchLibraries">Search libraries</string>
     <string name="SearchNotes">Search notes</string>
     <string name="Select">Select</string>
     <string name="September">\?</string>

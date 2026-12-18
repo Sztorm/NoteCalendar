@@ -148,7 +148,7 @@ fun LibraryLicensesSettingsScreen(
             title = title,
             query = query,
             searchMode = searchMode,
-            queryPlaceholder = "Search libraries", // TODO: Add to strings.xml
+            queryPlaceholder = stringResource(R.string.SearchLibraries),
             onNavigateUp = onNavigateUp,
             onSearchModeEnter = { searchMode = true },
             onSearchModeExit = {
@@ -160,7 +160,7 @@ fun LibraryLicensesSettingsScreen(
             navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
             searchIcon = painterResource(R.drawable.icon_outline_rounded_search),
             clearSearchIcon = painterResource(R.drawable.icon_rounded_close),
-            navigationContentDescription = "Back", // TODO: Add to strings.xml
+            navigationContentDescription = stringResource(R.string.Back),
             searchEnterContentDescription = stringResource(R.string.Search),
             clearSearchContentDescription = stringResource(R.string.ClearSearch),
             titleColor = themeColors.textColor,
@@ -195,7 +195,7 @@ fun LibraryLicensesSettingsScreen(
             title = title,
             onNavigateUp = onNavigateUp,
             navigationIcon = painterResource(R.drawable.icon_rounded_arrow_back),
-            navigationContentDescription = "Back", // TODO: Add to strings.xml
+            navigationContentDescription = stringResource(R.string.Back),
             titleColor = themeColors.textColor,
             iconTint = themeColors.textColor,
             topBarExpandedColor = themeColors.backgroundColor,
