@@ -169,4 +169,6 @@
     <string name="Settings_Notes_DisplayMode">Режим показу</string>
     <string name="Settings_Notes_DisplayMode_Markdown_Summary">Відображає форматування Markdown, таке як **жирний** та # заголовки.</string>
     <string name="Settings_Notes_DisplayMode_PlainText">Звичайний текст</string>
+    <string name="Back">Назад</string>
+    <string name="SearchLibraries">Пошук бібліотек</string>
 </resources>
