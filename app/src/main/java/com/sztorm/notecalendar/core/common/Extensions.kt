@@ -106,6 +106,12 @@ fun LazyListState.reachedTop(): Boolean {
 fun OffsetDateTime.remainingDurationFromNow() =
     max(0L, toEpochSecond() * 1000L - System.currentTimeMillis()).milliseconds
 
+fun parseOffsetDateTimeOrNull(text: CharSequence) = try {
+    OffsetDateTime.parse(text)
+} catch (e: DateTimeParseException) {
+    null
+}
+
 val LocalDate.yearMonth: YearMonth
     get() = YearMonth.of(year, month)
 

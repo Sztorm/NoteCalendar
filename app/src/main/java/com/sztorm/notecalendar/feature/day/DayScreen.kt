@@ -54,6 +54,7 @@ import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.core.common.Corner
 import com.sztorm.notecalendar.core.common.getLocalizedGenitiveCaseName
 import com.sztorm.notecalendar.core.common.getLocalizedName
+import com.sztorm.notecalendar.core.common.parseOffsetDateTimeOrNull
 import com.sztorm.notecalendar.core.common.remainingDurationFromNow
 import com.sztorm.notecalendar.core.logging.AppLogger
 import com.sztorm.notecalendar.data.models.NoteData
@@ -108,7 +109,7 @@ fun DayScreen(
             textValue = TextFieldValue(text = noteData.text),
             reminderDateTime = noteData.reminderDateTime
                 .ifEmpty { null }
-                ?.let { OffsetDateTime.parse(it) }
+                ?.let { parseOffsetDateTimeOrNull(it) }
         )
     }
     val viewModel = viewModel<DayScreenViewModel>(
@@ -123,7 +124,7 @@ fun DayScreen(
                         textValue = TextFieldValue(text = noteData.text),
                         reminderDateTime = noteData.reminderDateTime
                             .ifEmpty { null }
-                            ?.let { OffsetDateTime.parse(it) }
+                            ?.let { parseOffsetDateTimeOrNull(it) }
                     )
                 },
                 nextNote = nextNoteData?.let { noteData ->
@@ -132,7 +133,7 @@ fun DayScreen(
                         textValue = TextFieldValue(text = noteData.text),
                         reminderDateTime = noteData.reminderDateTime
                             .ifEmpty { null }
-                            ?.let { OffsetDateTime.parse(it) }
+                            ?.let { parseOffsetDateTimeOrNull(it) }
                     )
                 },
                 noteBackup = null,
@@ -161,7 +162,7 @@ fun DayScreen(
                                 textValue = TextFieldValue(text = noteData.text),
                                 reminderDateTime = noteData.reminderDateTime
                                     .ifEmpty { null }
-                                    ?.let { OffsetDateTime.parse(it) }
+                                    ?.let { parseOffsetDateTimeOrNull(it) }
                             )
                         },
                         prevNote = noteRepository
@@ -171,7 +172,7 @@ fun DayScreen(
                                     textValue = TextFieldValue(text = noteData.text),
                                     reminderDateTime = noteData.reminderDateTime
                                         .ifEmpty { null }
-                                        ?.let { OffsetDateTime.parse(it) }
+                                        ?.let { parseOffsetDateTimeOrNull(it) }
                                 )
                             },
                         nextNote = noteRepository
@@ -181,7 +182,7 @@ fun DayScreen(
                                     textValue = TextFieldValue(text = noteData.text),
                                     reminderDateTime = noteData.reminderDateTime
                                         .ifEmpty { null }
-                                        ?.let { OffsetDateTime.parse(it) }
+                                        ?.let { parseOffsetDateTimeOrNull(it) }
                                 )
                             },
                     )
