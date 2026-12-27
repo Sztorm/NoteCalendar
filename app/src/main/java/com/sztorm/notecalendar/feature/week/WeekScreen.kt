@@ -39,7 +39,7 @@ import com.sztorm.notecalendar.R
 import com.sztorm.notecalendar.core.common.getLocalizedName
 import com.sztorm.notecalendar.core.common.isEven
 import com.sztorm.notecalendar.core.logging.AppLogger
-import com.sztorm.notecalendar.domain.models.toNote
+import com.sztorm.notecalendar.domain.models.toNoteOrNull
 import com.sztorm.notecalendar.domain.repositories.NoteRepository
 import com.sztorm.notecalendar.feature.app.AppViewModel
 import com.sztorm.notecalendar.feature.day.NoteText
@@ -199,7 +199,7 @@ fun WeekScreen(
     val dayScreenDate = appViewModel.state.dayScreenDate
     val isSelected = { date: LocalDate -> date == dayScreenDate }
     val isToday = { date: LocalDate -> date == LocalDate.now() }
-    val getNote = { date: LocalDate -> noteRepository.getBy(date)?.toNote() }
+    val getNote = { date: LocalDate -> noteRepository.getBy(date)?.toNoteOrNull() }
     val viewModel = viewModel<WeekScreenViewModel>(
         factory = WeekScreenViewModelFactory(
             logger = logger,

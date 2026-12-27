@@ -112,6 +112,12 @@ fun parseOffsetDateTimeOrNull(text: CharSequence) = try {
     null
 }
 
+fun parseLocalDateOrNull(text: CharSequence) = try {
+    LocalDate.parse(text)
+} catch (e: DateTimeParseException) {
+    null
+}
+
 val LocalDate.yearMonth: YearMonth
     get() = YearMonth.of(year, month)
 

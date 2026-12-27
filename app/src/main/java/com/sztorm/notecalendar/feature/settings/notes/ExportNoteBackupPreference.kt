@@ -39,7 +39,7 @@ import com.sztorm.notecalendar.core.common.generateAes256Key
 import com.sztorm.notecalendar.core.common.randomByteArray
 import com.sztorm.notecalendar.core.logging.AppLogger
 import com.sztorm.notecalendar.core.logging.LogTags
-import com.sztorm.notecalendar.domain.models.toNote
+import com.sztorm.notecalendar.domain.models.toNoteOrNull
 import com.sztorm.notecalendar.domain.repositories.FileRepository
 import com.sztorm.notecalendar.domain.repositories.NoteRepository
 import com.sztorm.notecalendar.domain.repositories.SaveResult
@@ -84,7 +84,7 @@ fun ExportNoteBackupPreference(
             val iv = IvParameterSpec(randomByteArray(16, random))
             val password = passwordTextState.text
             val file = NotesBackupFile.V1.Plain(
-                notes = noteRepository.getAll().map { it.toNote() }
+                notes = noteRepository.getAll().mapNotNull { it.toNoteOrNull() }
             ).let {
                 when (exportEncryptionType) {
                     EncryptionType.None -> it

@@ -6,6 +6,7 @@ import com.sztorm.notecalendar.core.common.EncryptionParameters
 import com.sztorm.notecalendar.core.common.EncryptionType
 import com.sztorm.notecalendar.core.common.decrypt
 import com.sztorm.notecalendar.core.common.encrypt
+import com.sztorm.notecalendar.core.common.parseLocalDateOrNull
 import com.sztorm.notecalendar.core.common.toBase64
 import com.sztorm.notecalendar.core.common.toList
 import com.sztorm.notecalendar.core.logging.AppLogger
@@ -14,7 +15,6 @@ import com.sztorm.notecalendar.domain.models.Note
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
-import java.time.LocalDate
 import javax.crypto.SecretKey
 import javax.crypto.spec.IvParameterSpec
 
@@ -80,18 +80,19 @@ sealed class NotesBackupFile(val version: String) {
                             .toList()
                             .mapNotNull {
                                 val note = it as? JSONObject
-
-                                if (note == null) {
-                                    null
-                                } else {
-                                    val date = note.getString("date")
-                                    val text = note.getString("text").let { textBase64 ->
+                                val date = note
+                                    ?.getString("date")
+                                    ?.let(::parseLocalDateOrNull)
+                                val text = note
+                                    ?.getString("text")
+                                    ?.let { textBase64 ->
                                         Base64
                                             .decode(textBase64, Base64.NO_WRAP)
                                             .toString(Charsets.UTF_8)
                                     }
-                                    Note(date = LocalDate.parse(date), text = text)
-                                }
+
+                                if (note == null || date == null || text == null) null
+                                else Note(date = date, text = text)
                             }
                     }.onSuccess {
                         logger?.info("${LogTags.CRYPTO} Notes decryption succeeded.")
@@ -120,21 +121,20 @@ sealed class NotesBackupFile(val version: String) {
                             val notes = jsonObject
                                 .getJSONArray("notes")
                                 .toList()
-                                .mapNotNull {
-                                    val note = it as? JSONObject
+                                .mapNotNull { jsonObject ->
+                                    val note = jsonObject as? JSONObject
+                                    val date = note
+                                        ?.getString("date")
+                                        ?.let(::parseLocalDateOrNull)
+                                    val text = note
+                                        ?.getString("text")
+                                        ?.let {
+                                            Base64String(text = it, encodingFlags = Base64.NO_WRAP)
+                                        }?.decoded()
+                                        ?.toString(Charsets.UTF_8)
 
-                                    if (note == null) {
-                                        null
-                                    } else {
-                                        val date = note.getString("date")
-                                        val text = Base64String(
-                                            text = note.getString("text"),
-                                            encodingFlags = Base64.NO_WRAP
-                                        ).decoded()
-                                            .toString(Charsets.UTF_8)
-
-                                        Note(date = LocalDate.parse(date), text = text)
-                                    }
+                                    if (note == null || date == null || text == null) null
+                                    else Note(date = date, text = text)
                                 }
                             V1.Plain(notes = notes)
                         }

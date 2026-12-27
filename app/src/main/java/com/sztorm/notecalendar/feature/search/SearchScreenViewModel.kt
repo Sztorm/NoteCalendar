@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.sztorm.notecalendar.core.common.indicesOf
 import com.sztorm.notecalendar.core.logging.AppLogger
-import com.sztorm.notecalendar.domain.models.toNote
+import com.sztorm.notecalendar.domain.models.toNoteOrNull
 import com.sztorm.notecalendar.domain.repositories.NoteRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -67,10 +67,11 @@ class SearchScreenViewModel(
                             noteRepository
                                 .getAll()
                                 .mapNotNull { noteData ->
-                                    val note = noteData.toNote()
+                                    val note = noteData.toNoteOrNull()
 
                                     when {
-                                        dateRange != null && note.date !in dateRange -> null
+                                        note == null ||
+                                            (dateRange != null && note.date !in dateRange) -> null
 
                                         regex == null -> {
                                             val matchRanges = note.text

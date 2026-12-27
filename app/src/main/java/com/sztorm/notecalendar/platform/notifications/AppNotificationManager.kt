@@ -20,7 +20,7 @@ import com.sztorm.notecalendar.core.logging.AppLogger
 import com.sztorm.notecalendar.core.logging.LogTags
 import com.sztorm.notecalendar.data.repositories.NoteRepositoryImpl
 import com.sztorm.notecalendar.domain.models.ReminderNote
-import com.sztorm.notecalendar.domain.models.toNote
+import com.sztorm.notecalendar.domain.models.toNoteOrNull
 import com.sztorm.notecalendar.platform.permissions.AppPermission
 import com.sztorm.notecalendar.platform.permissions.AppPermissionManager
 import com.sztorm.notecalendar.platform.permissions.isGranted
@@ -163,8 +163,8 @@ class AppNotificationManager(context: Context, private val logger: AppLogger) {
                 .getAll()
                 .mapNotNull { noteData ->
                     noteData
-                        .toNote()
-                        .toReminderNoteOrNull()
+                        .toNoteOrNull()
+                        ?.toReminderNoteOrNull()
                         ?.takeIf { it.reminderDateTime > now }
                 }
 
