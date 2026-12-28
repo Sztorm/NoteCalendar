@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'org.jetbrains.kotlin.android'
     id 'org.jetbrains.kotlin.plugin.compose'
     id 'org.jetbrains.kotlin.plugin.serialization'
     id 'com.mikepenz.aboutlibraries.plugin.android'
@@ -61,8 +60,11 @@ aboutLibraries {
 dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 
+    //noinspection GradleDependency This is the last version that supports API 21.
     def composeBom = platform('androidx.compose:compose-bom:2025.11.01')
-    implementation 'androidx.core:core-ktx:1.16.0'
+    //noinspection GradleDependency This is the last version that supports API 21.
+    implementation 'androidx.core:core-ktx:1.17.0'
+    //noinspection GradleDependency This is the last version that supports API 21.
     implementation 'androidx.appcompat:appcompat:1.7.1'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
     implementation composeBom
@@ -73,8 +75,10 @@ dependencies {
     implementation 'androidx.compose.runtime:runtime-livedata'
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-tooling'
+    //noinspection GradleDependency This is the last version that supports API 21.
     implementation 'androidx.datastore:datastore-preferences:1.1.7'
-    implementation 'androidx.navigation:navigation-compose:2.9.6'
+    //noinspection GradleDependency This is the last version that supports API 21.
+    implementation 'androidx.navigation:navigation-compose:2.9.8'
     implementation 'com.github.Sztorm.MathKit:MathKit:2.0.0'
     implementation 'com.github.satyan:sugar:1.5'
     implementation 'com.jakewharton.timber:timber:5.0.1'
@@ -82,7 +86,9 @@ dependencies {
     implementation 'com.mikepenz:aboutlibraries-core:15.3.0'
     implementation 'com.nulab-inc:zxcvbn:1.9.0'
     implementation 'org.jetbrains:markdown:0.7.18'
+    //noinspection NewerVersionAvailable This is the last version that supports API 21.
     implementation 'com.mikepenz:multiplatform-markdown-renderer:0.38.1'
+    //noinspection NewerVersionAvailable This is the last version that supports API 21.
     implementation 'com.mikepenz:multiplatform-markdown-renderer-m3:0.38.1'
 
     testImplementation 'junit:junit:4.13.2'
