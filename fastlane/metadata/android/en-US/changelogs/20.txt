@@ -1,0 +1,3 @@
+* Updated Ukrainian translation (thanks @draskold!)
+* Fixed an app crash when importing a notes backup containing an ill-formatted date.
+* Fixed an app crash when an ill-formatted reminder is stored in the app's database. (#37)
